@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 
 const Skills = () => {
   const ref = useRef(null);
@@ -105,7 +105,7 @@ const Skills = () => {
   };
 
   return (
-    <motion.section
+    <Motion.section
       ref={ref}
       className="skills-section"
       variants={containerVariants}
@@ -113,14 +113,14 @@ const Skills = () => {
       animate={isInView ? "visible" : "hidden"}
     >
       <div className="container">
-        <motion.div className="section-header" variants={itemVariants}>
+        <Motion.div className="section-header" variants={itemVariants}>
           <h2 className="section-title">Skills & Expertise</h2>
           <p className="section-subtitle">Technologies I work with</p>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div className="skills-categories" variants={itemVariants}>
+        <Motion.div className="skills-categories" variants={itemVariants}>
           {Object.keys(skillCategories).map((category) => (
-            <motion.button
+            <Motion.button
               key={category}
               className={`category-btn ${activeCategory === category ? 'active' : ''}`}
               onClick={() => setActiveCategory(category)}
@@ -128,18 +128,18 @@ const Skills = () => {
               whileTap={{ scale: 0.95 }}
             >
               {skillCategories[category].title}
-            </motion.button>
+            </Motion.button>
           ))}
-        </motion.div>
+        </Motion.div>
 
-        <motion.div 
+        <Motion.div 
           className="skills-content"
           variants={itemVariants}
           key={activeCategory}
         >
           <div className="skills-grid">
             {skillCategories[activeCategory].skills.map((skill, index) => (
-              <motion.div
+              <Motion.div
                 key={skill.name}
                 className="skill-card"
                 initial={{ opacity: 0, scale: 0.8 }}
@@ -151,7 +151,7 @@ const Skills = () => {
                 <h4 className="skill-name">{skill.name}</h4>
                 <div className="skill-level">
                   <div className="skill-bar">
-                    <motion.div
+                    <Motion.div
                       className="skill-progress"
                       initial={{ width: 0 }}
                       animate={{ width: `${skill.level}%` }}
@@ -160,16 +160,16 @@ const Skills = () => {
                   </div>
                   <span className="skill-percentage">{skill.level}%</span>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div className="certifications-section" variants={itemVariants}>
+        <Motion.div className="certifications-section" variants={itemVariants}>
           <h3>Certifications & Achievements</h3>
           <div className="certifications-grid">
             {certifications.map((cert, index) => (
-              <motion.div
+              <Motion.div
                 key={cert.name}
                 className="certification-card"
                 initial={{ opacity: 0, y: 20 }}
@@ -183,12 +183,12 @@ const Skills = () => {
                   <p className="cert-issuer">{cert.issuer}</p>
                   <span className="cert-date">{cert.date}</span>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div className="skills-stats" variants={itemVariants}>
+        <Motion.div className="skills-stats" variants={itemVariants}>
           <div className="stat-item">
             <span className="stat-number">5+</span>
             <span className="stat-label">Years Coding</span>
@@ -205,9 +205,9 @@ const Skills = () => {
             <span className="stat-number">3</span>
             <span className="stat-label">Certifications</span>
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
-    </motion.section>
+    </Motion.section>
   );
 };
 

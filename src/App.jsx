@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Environment, Stars } from '@react-three/drei';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -55,21 +55,21 @@ function App() {
   if (isLoading) {
     return (
       <div className="loading-screen">
-        <motion.div
+        <Motion.div
           className="loading-content"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
         >
           <div className="loading-spinner"></div>
-          <motion.h2
+          <Motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
           >
             Loading Portfolio...
-          </motion.h2>
-        </motion.div>
+          </Motion.h2>
+        </Motion.div>
       </div>
     );
   }
