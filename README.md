@@ -1,5 +1,8 @@
 # Portfolio Website
 
+> **Development status:** Source is available for development and review. Runtime functionality, production readiness and performance have not been independently verified. See [engineering review, architecture and release gates](docs/ENGINEERING_REVIEW.md). Automated checks are configured in [GitHub Actions](../../actions).
+
+
 A modern, fully functional portfolio website built with React, Three.js, and Framer Motion. Features interactive 3D elements, smooth animations, and a responsive design.
 
 ## 🚀 Features
