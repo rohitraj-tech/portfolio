@@ -98,16 +98,16 @@ const Hero = () => {
           variants={itemVariants}
         >
           <div className="stat">
-            <span className="stat-number">50+</span>
-            <span className="stat-label">Projects</span>
+            <span className="stat-number">MERN</span>
+            <span className="stat-label">Web development</span>
           </div>
           <div className="stat">
-            <span className="stat-number">3+</span>
-            <span className="stat-label">Years Experience</span>
+            <span className="stat-number">C++</span>
+            <span className="stat-label">Problem solving</span>
           </div>
           <div className="stat">
-            <span className="stat-number">100%</span>
-            <span className="stat-label">Client Satisfaction</span>
+            <span className="stat-number">SDE</span>
+            <span className="stat-label">Entry-level focus</span>
           </div>
         </Motion.div>
       </Motion.div>

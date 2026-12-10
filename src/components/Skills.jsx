@@ -7,78 +7,10 @@ const Skills = () => {
   const [activeCategory, setActiveCategory] = useState('frontend');
 
   const skillCategories = {
-    frontend: {
-      title: 'Frontend Development',
-      skills: [
-        { name: 'React', level: 95, icon: '⚛️' },
-        { name: 'JavaScript', level: 90, icon: '🟨' },
-        { name: 'TypeScript', level: 85, icon: '🔷' },
-        { name: 'HTML5', level: 95, icon: '🌐' },
-        { name: 'CSS3', level: 90, icon: '🎨' },
-        { name: 'Sass/SCSS', level: 85, icon: '💅' },
-        { name: 'Tailwind CSS', level: 80, icon: '🎯' },
-        { name: 'Three.js', level: 75, icon: '🎮' }
-      ]
-    },
-    backend: {
-      title: 'Backend Development',
-      skills: [
-        { name: 'Node.js', level: 90, icon: '🟢' },
-        { name: 'Python', level: 85, icon: '🐍' },
-        { name: 'Express.js', level: 88, icon: '🚀' },
-        { name: 'Django', level: 75, icon: '🎯' },
-        { name: 'PostgreSQL', level: 80, icon: '🐘' },
-        { name: 'MongoDB', level: 85, icon: '🍃' },
-        { name: 'Redis', level: 70, icon: '🔴' },
-        { name: 'GraphQL', level: 75, icon: '📊' }
-      ]
-    },
-    tools: {
-      title: 'Tools & Technologies',
-      skills: [
-        { name: 'Git', level: 90, icon: '📦' },
-        { name: 'Docker', level: 75, icon: '🐳' },
-        { name: 'AWS', level: 70, icon: '☁️' },
-        { name: 'Figma', level: 85, icon: '🎨' },
-        { name: 'Webpack', level: 80, icon: '📦' },
-        { name: 'Jest', level: 85, icon: '🧪' },
-        { name: 'Cypress', level: 75, icon: '🌲' },
-        { name: 'Linux', level: 80, icon: '🐧' }
-      ]
-    },
-    mobile: {
-      title: 'Mobile Development',
-      skills: [
-        { name: 'React Native', level: 85, icon: '📱' },
-        { name: 'Flutter', level: 70, icon: '🦋' },
-        { name: 'Expo', level: 80, icon: '⚡' },
-        { name: 'Firebase', level: 75, icon: '🔥' },
-        { name: 'App Store', level: 70, icon: '🍎' },
-        { name: 'Google Play', level: 70, icon: '🤖' }
-      ]
-    }
+    frontend: {title:'Frontend',skills:[{name:'React',icon:'⚛️'},{name:'JavaScript',icon:'🟨'},{name:'HTML',icon:'🌐'},{name:'CSS',icon:'🎨'},{name:'Tailwind CSS',icon:'🎯'}]},
+    backend: {title:'Backend & databases',skills:[{name:'Node.js',icon:'🟢'},{name:'Express',icon:'🚀'},{name:'MongoDB',icon:'🍃'},{name:'MySQL',icon:'🐬'}]},
+    tools: {title:'Tools & languages',skills:[{name:'Git',icon:'📦'},{name:'GitHub',icon:'🐙'},{name:'C++',icon:'⚙️'},{name:'C',icon:'🔧'},{name:'Postman',icon:'📮'}]}
   };
-
-  const certifications = [
-    {
-      name: 'AWS Certified Developer',
-      issuer: 'Amazon Web Services',
-      date: '2023',
-      icon: '☁️'
-    },
-    {
-      name: 'React Developer Certification',
-      issuer: 'Meta',
-      date: '2022',
-      icon: '⚛️'
-    },
-    {
-      name: 'JavaScript Algorithms and Data Structures',
-      issuer: 'freeCodeCamp',
-      date: '2021',
-      icon: '🟨'
-    }
-  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -149,63 +81,12 @@ const Skills = () => {
               >
                 <div className="skill-icon">{skill.icon}</div>
                 <h4 className="skill-name">{skill.name}</h4>
-                <div className="skill-level">
-                  <div className="skill-bar">
-                    <Motion.div
-                      className="skill-progress"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${skill.level}%` }}
-                      transition={{ delay: index * 0.1 + 0.3, duration: 1 }}
-                    />
-                  </div>
-                  <span className="skill-percentage">{skill.level}%</span>
-                </div>
+                
               </Motion.div>
             ))}
           </div>
         </Motion.div>
 
-        <Motion.div className="certifications-section" variants={itemVariants}>
-          <h3>Certifications & Achievements</h3>
-          <div className="certifications-grid">
-            {certifications.map((cert, index) => (
-              <Motion.div
-                key={cert.name}
-                className="certification-card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ scale: 1.02, y: -5 }}
-              >
-                <div className="cert-icon">{cert.icon}</div>
-                <div className="cert-content">
-                  <h4 className="cert-name">{cert.name}</h4>
-                  <p className="cert-issuer">{cert.issuer}</p>
-                  <span className="cert-date">{cert.date}</span>
-                </div>
-              </Motion.div>
-            ))}
-          </div>
-        </Motion.div>
-
-        <Motion.div className="skills-stats" variants={itemVariants}>
-          <div className="stat-item">
-            <span className="stat-number">5+</span>
-            <span className="stat-label">Years Coding</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">20+</span>
-            <span className="stat-label">Technologies</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">100+</span>
-            <span className="stat-label">Projects Built</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">3</span>
-            <span className="stat-label">Certifications</span>
-          </div>
-        </Motion.div>
       </div>
     </Motion.section>
   );
