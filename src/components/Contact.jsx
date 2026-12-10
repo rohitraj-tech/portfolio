@@ -10,7 +10,6 @@ const Contact = () => {
     subject: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleInputChange = (e) => {
@@ -21,54 +20,15 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      
-      // Reset status after 3 seconds
-      setTimeout(() => setSubmitStatus(null), 3000);
-    }, 2000);
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(formData.message + '\n\nFrom: ' + formData.name + ' (' + formData.email + ')');
+    window.location.href = 'mailto:rajrohit77027@gmail.com?subject=' + subject + '&body=' + body;
+    setSubmitStatus('draft');
   };
-
-  const contactInfo = [
-    {
-      icon: '📧',
-      title: 'Email',
-      value: 'hello@yourname.com',
-      link: 'mailto:hello@yourname.com'
-    },
-    {
-      icon: '📱',
-      title: 'Phone',
-      value: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
-    },
-    {
-      icon: '📍',
-      title: 'Location',
-      value: 'San Francisco, CA',
-      link: '#'
-    },
-    {
-      icon: '💼',
-      title: 'LinkedIn',
-      value: 'linkedin.com/in/yourname',
-      link: 'https://linkedin.com/in/yourname'
-    }
-  ];
-
-  const socialLinks = [
-    { name: 'GitHub', icon: '🐙', url: 'https://github.com/yourname' },
-    { name: 'Twitter', icon: '🐦', url: 'https://twitter.com/yourname' },
-    { name: 'LinkedIn', icon: '💼', url: 'https://linkedin.com/in/yourname' },
-    { name: 'Dribbble', icon: '🏀', url: 'https://dribbble.com/yourname' }
-  ];
+  const contactInfo = [{icon:'📧',title:'Email',value:'rajrohit77027@gmail.com',link:'mailto:rajrohit77027@gmail.com'}];
+  const socialLinks = [{name:'GitHub',icon:'🐙',url:'https://github.com/rohitraj-tech'}];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -211,28 +171,20 @@ const Contact = () => {
 
               <Motion.button
                 type="submit"
-                className={`btn btn-primary ${isSubmitting ? 'loading' : ''}`}
-                disabled={isSubmitting}
+                className="btn btn-primary"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                {isSubmitting ? (
-                  <>
-                    <span className="spinner"></span>
-                    Sending...
-                  </>
-                ) : (
-                  'Send Message'
-                )}
+                Open email draft
               </Motion.button>
 
-              {submitStatus === 'success' && (
+              {submitStatus === 'draft' && (
                 <Motion.div
                   className="success-message"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                 >
-                  ✅ Message sent successfully! I'll get back to you soon.
+                  Your email app can open a draft. Please send it there; no message has been sent yet.
                 </Motion.div>
               )}
             </form>

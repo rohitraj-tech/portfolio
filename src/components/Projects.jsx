@@ -7,71 +7,11 @@ const Projects = () => {
   const [filter, setFilter] = useState('all');
 
   const projects = [
-    {
-      id: 1,
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce solution with React, Node.js, and MongoDB. Features include user authentication, payment processing, and admin dashboard.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      category: 'web',
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: true
-    },
-    {
-      id: 2,
-      title: '3D Portfolio Website',
-      description: 'Interactive portfolio website built with Three.js and React. Features 3D animations, particle effects, and smooth transitions.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React', 'Three.js', 'Framer Motion', 'CSS3'],
-      category: 'web',
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: true
-    },
-    {
-      id: 3,
-      title: 'Mobile Banking App',
-      description: 'Cross-platform mobile banking application with secure authentication, transaction management, and real-time notifications.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React Native', 'Node.js', 'PostgreSQL', 'JWT'],
-      category: 'mobile',
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: false
-    },
-    {
-      id: 4,
-      title: 'AI Chat Assistant',
-      description: 'Intelligent chat assistant powered by machine learning. Provides natural language processing and context-aware responses.',
-      image: '/api/placeholder/400/300',
-      technologies: ['Python', 'TensorFlow', 'Flask', 'OpenAI API'],
-      category: 'ai',
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: false
-    },
-    {
-      id: 5,
-      title: 'Real-time Dashboard',
-      description: 'Analytics dashboard with real-time data visualization, interactive charts, and customizable widgets for business intelligence.',
-      image: '/api/placeholder/400/300',
-      technologies: ['Vue.js', 'D3.js', 'WebSocket', 'Express'],
-      category: 'web',
-      liveUrl: '#',
-      githubUrl: '#',
-      featured: false
-    },
-    
+    {id:1,title:'ResumeAI Prototype',description:'Interactive resume review UI with simulated authentication and analysis.',technologies:['HTML','CSS','JavaScript'],category:'web',githubUrl:'https://github.com/rohitraj-tech/AI---Resume',featured:true},
+    {id:2,title:'TechFlow',description:'Responsive business landing page with mobile navigation and simulated contact form.',technologies:['HTML','CSS','JavaScript'],category:'web',githubUrl:'https://github.com/rohitraj-tech/Landing-page',featured:true},
+    {id:3,title:'Algorithm Lab',description:'Academic C implementations of sorting, graph algorithms and backtracking.',technologies:['C','Algorithms'],category:'algorithms',githubUrl:'https://github.com/rohitraj-tech/DAA-for-VTU-Exam',featured:false}
   ];
-
-  const categories = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'web', label: 'Web Development' },
-    { id: 'mobile', label: 'Mobile Apps' },
-    { id: 'ai', label: 'AI/ML' },
-    { id: 'blockchain', label: 'Blockchain' }
-  ];
+  const categories = [{id:'all',label:'All Projects'},{id:'web',label:'Web Development'},{id:'algorithms',label:'Algorithms'}];
 
   const filteredProjects = filter === 'all' 
     ? projects 
@@ -148,16 +88,9 @@ const Projects = () => {
                 </div>
                 <div className="project-overlay">
                   <div className="project-links">
+                    
                     <Motion.a
-                      href={project.liveUrl}
-                      className="project-link"
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <span>Live Demo</span>
-                    </Motion.a>
-                    <Motion.a
-                      href={project.githubUrl}
+                      href={project.githubUrl} target="_blank" rel="noopener noreferrer"
                       className="project-link"
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}

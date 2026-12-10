@@ -29,37 +29,11 @@ const About = () => {
     }
   };
 
-  const skills = [
-    { name: 'React', level: 90, icon: '⚛️' },
-    { name: 'JavaScript', level: 95, icon: '🟨' },
-    { name: 'Node.js', level: 85, icon: '🟢' },
-    { name: 'Python', level: 80, icon: '🐍' },
-    { name: 'Three.js', level: 75, icon: '🎮' },
-    { name: 'CSS3', level: 90, icon: '🎨' },
-    { name: 'HTML', level: 95, icon: '🌐' },
-    { name: 'C', level: 85, icon: '⚙️' },
-    { name: 'C++', level: 80, icon: '🔧' }
-  ];
-
+  const skills = ['React','JavaScript','Node.js','Express','MongoDB','C++'];
   const experiences = [
-    {
-      year: '2023 - Present',
-      title: 'Senior Full Stack Developer',
-      company: 'Tech Company',
-      description: 'Leading development of scalable web applications and mentoring junior developers.'
-    },
-    {
-      year: '2021 - 2023',
-      title: 'Full Stack Developer',
-      company: 'Startup Inc',
-      description: 'Developed full-stack applications using React, Node.js, and modern web technologies.'
-    },
-    {
-      year: '2020 - 2021',
-      title: 'Frontend Developer',
-      company: 'Digital Agency',
-      description: 'Created responsive and interactive user interfaces for various client projects.'
-    }
+    {year:'Education',title:'Computer Science graduate',company:'Computer Science & Engineering',description:'Academic coursework and hands-on software projects.'},
+    {year:'Projects',title:'Full-stack development',company:'Personal projects',description:'Building web applications and learning API design, authentication and testing.'},
+    {year:'Current focus',title:'Entry-level software engineering',company:'Independent learning',description:'Data structures, algorithms and reliable software development.'}
   ];
 
   return (
@@ -81,31 +55,14 @@ const About = () => {
             <div className="about-intro">
               <h3>Hello! I'm a passionate developer</h3>
               <p>
-                I'm a creative and detail-oriented full-stack developer with over 3 years of experience 
-                building digital experiences that are both beautiful and functional. I specialize in 
-                modern web technologies and have a passion for creating interactive 3D experiences.
+                I'm a Computer Science graduate focused on full-stack development, backend engineering and problem solving.
               </p>
               <p>
-                When I'm not coding, you can find me exploring new technologies, contributing to open-source 
-                projects, or working on personal creative projects. I believe in continuous learning and 
-                staying up-to-date with the latest industry trends.
+                I enjoy exploring how applications work, from user interfaces to APIs and databases.
               </p>
             </div>
 
-            <Motion.div className="about-stats" variants={itemVariants}>
-              <div className="stat-item">
-                <span className="stat-number">3+</span>
-                <span className="stat-label">Years Experience</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">50+</span>
-                <span className="stat-label">Projects Completed</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">20+</span>
-                <span className="stat-label">Happy Clients</span>
-              </div>
-            </Motion.div>
+            
           </Motion.div>
 
           <Motion.div className="about-skills" variants={itemVariants}>
@@ -113,7 +70,7 @@ const About = () => {
             <div className="skills-grid">
               {skills.map((skill, index) => (
                 <Motion.div
-                  key={skill.name}
+                  key={skill}
                   className="skill-item"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
@@ -121,19 +78,12 @@ const About = () => {
                 >
                   <div className="skill-header">
                     <div className="skill-info">
-                      <span className="skill-icon">{skill.icon}</span>
-                      <span className="skill-name">{skill.name}</span>
+                      
+                      <span className="skill-name">{skill}</span>
                     </div>
-                    <span className="skill-percentage">{skill.level}%</span>
+                    
                   </div>
-                  <div className="skill-bar">
-                    <Motion.div
-                      className="skill-progress"
-                      initial={{ width: 0 }}
-                      animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
-                      transition={{ delay: index * 0.1 + 0.5, duration: 1 }}
-                    />
-                  </div>
+                  
                 </Motion.div>
               ))}
             </div>
@@ -141,7 +91,7 @@ const About = () => {
         </div>
 
         <Motion.div className="experience-section" variants={itemVariants}>
-          <h3>Professional Experience</h3>
+          <h3>Learning & Project Experience</h3>
           <div className="timeline">
             {experiences.map((exp, index) => (
               <Motion.div
