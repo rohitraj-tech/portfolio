@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 
 const About = () => {
   const ref = useRef(null);
@@ -63,7 +63,7 @@ const About = () => {
   ];
 
   return (
-    <motion.section
+    <Motion.section
       ref={ref}
       className="about-section"
       variants={containerVariants}
@@ -71,13 +71,13 @@ const About = () => {
       animate={isInView ? "visible" : "hidden"}
     >
       <div className="container">
-        <motion.div className="section-header" variants={itemVariants}>
+        <Motion.div className="section-header" variants={itemVariants}>
           <h2 className="section-title">About Me</h2>
           <p className="section-subtitle">Get to know me better</p>
-        </motion.div>
+        </Motion.div>
 
         <div className="about-content">
-          <motion.div className="about-text" variants={itemVariants}>
+          <Motion.div className="about-text" variants={itemVariants}>
             <div className="about-intro">
               <h3>Hello! I'm a passionate developer</h3>
               <p>
@@ -92,7 +92,7 @@ const About = () => {
               </p>
             </div>
 
-            <motion.div className="about-stats" variants={itemVariants}>
+            <Motion.div className="about-stats" variants={itemVariants}>
               <div className="stat-item">
                 <span className="stat-number">3+</span>
                 <span className="stat-label">Years Experience</span>
@@ -105,14 +105,14 @@ const About = () => {
                 <span className="stat-number">20+</span>
                 <span className="stat-label">Happy Clients</span>
               </div>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
 
-          <motion.div className="about-skills" variants={itemVariants}>
+          <Motion.div className="about-skills" variants={itemVariants}>
             <h3>Technical Skills</h3>
             <div className="skills-grid">
               {skills.map((skill, index) => (
-                <motion.div
+                <Motion.div
                   key={skill.name}
                   className="skill-item"
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -127,24 +127,24 @@ const About = () => {
                     <span className="skill-percentage">{skill.level}%</span>
                   </div>
                   <div className="skill-bar">
-                    <motion.div
+                    <Motion.div
                       className="skill-progress"
                       initial={{ width: 0 }}
                       animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
                       transition={{ delay: index * 0.1 + 0.5, duration: 1 }}
                     />
                   </div>
-                </motion.div>
+                </Motion.div>
               ))}
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
 
-        <motion.div className="experience-section" variants={itemVariants}>
+        <Motion.div className="experience-section" variants={itemVariants}>
           <h3>Professional Experience</h3>
           <div className="timeline">
             {experiences.map((exp, index) => (
-              <motion.div
+              <Motion.div
                 key={index}
                 className="timeline-item"
                 initial={{ opacity: 0, x: -50 }}
@@ -158,12 +158,12 @@ const About = () => {
                   <div className="timeline-company">{exp.company}</div>
                   <p className="timeline-description">{exp.description}</p>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
-    </motion.section>
+    </Motion.section>
   );
 };
 

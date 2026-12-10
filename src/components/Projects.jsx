@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 
 const Projects = () => {
   const ref = useRef(null);
@@ -102,7 +102,7 @@ const Projects = () => {
   };
 
   return (
-    <motion.section
+    <Motion.section
       ref={ref}
       className="projects-section"
       variants={containerVariants}
@@ -110,14 +110,14 @@ const Projects = () => {
       animate={isInView ? "visible" : "hidden"}
     >
       <div className="container">
-        <motion.div className="section-header" variants={itemVariants}>
+        <Motion.div className="section-header" variants={itemVariants}>
           <h2 className="section-title">My Projects</h2>
           <p className="section-subtitle">A showcase of my recent work</p>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div className="project-filters" variants={itemVariants}>
+        <Motion.div className="project-filters" variants={itemVariants}>
           {categories.map((category) => (
-            <motion.button
+            <Motion.button
               key={category.id}
               className={`filter-btn ${filter === category.id ? 'active' : ''}`}
               onClick={() => setFilter(category.id)}
@@ -125,17 +125,17 @@ const Projects = () => {
               whileTap={{ scale: 0.95 }}
             >
               {category.label}
-            </motion.button>
+            </Motion.button>
           ))}
-        </motion.div>
+        </Motion.div>
 
-        <motion.div 
+        <Motion.div 
           className="projects-grid"
           variants={containerVariants}
           key={filter}
         >
-          {filteredProjects.map((project, index) => (
-            <motion.div
+          {filteredProjects.map((project) => (
+            <Motion.div
               key={project.id}
               className={`project-card ${project.featured ? 'featured' : ''}`}
               variants={itemVariants}
@@ -148,22 +148,22 @@ const Projects = () => {
                 </div>
                 <div className="project-overlay">
                   <div className="project-links">
-                    <motion.a
+                    <Motion.a
                       href={project.liveUrl}
                       className="project-link"
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                     >
                       <span>Live Demo</span>
-                    </motion.a>
-                    <motion.a
+                    </Motion.a>
+                    <Motion.a
                       href={project.githubUrl}
                       className="project-link"
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                     >
                       <span>GitHub</span>
-                    </motion.a>
+                    </Motion.a>
                   </div>
                 </div>
               </div>
@@ -180,26 +180,26 @@ const Projects = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
-        </motion.div>
+        </Motion.div>
 
-        <motion.div 
+        <Motion.div 
           className="projects-cta"
           variants={itemVariants}
         >
           <p>Interested in working together?</p>
-          <motion.button
+          <Motion.button
             className="btn btn-primary"
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             Let's Discuss Your Project
-          </motion.button>
-        </motion.div>
+          </Motion.button>
+        </Motion.div>
       </div>
-    </motion.section>
+    </Motion.section>
   );
 };
 

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 
 const Contact = () => {
   const ref = useRef(null);
@@ -95,7 +95,7 @@ const Contact = () => {
   };
 
   return (
-    <motion.section
+    <Motion.section
       ref={ref}
       className="contact-section"
       variants={containerVariants}
@@ -103,13 +103,13 @@ const Contact = () => {
       animate={isInView ? "visible" : "hidden"}
     >
       <div className="container">
-        <motion.div className="section-header" variants={itemVariants}>
+        <Motion.div className="section-header" variants={itemVariants}>
           <h2 className="section-title">Get In Touch</h2>
           <p className="section-subtitle">Let's work together on your next project</p>
-        </motion.div>
+        </Motion.div>
 
         <div className="contact-content">
-          <motion.div className="contact-info" variants={itemVariants}>
+          <Motion.div className="contact-info" variants={itemVariants}>
             <h3>Let's Connect</h3>
             <p>
               I'm always interested in new opportunities and exciting projects. 
@@ -118,7 +118,7 @@ const Contact = () => {
 
             <div className="contact-details">
               {contactInfo.map((info, index) => (
-                <motion.a
+                <Motion.a
                   key={index}
                   href={info.link}
                   className="contact-item"
@@ -130,7 +130,7 @@ const Contact = () => {
                     <h4>{info.title}</h4>
                     <p>{info.value}</p>
                   </div>
-                </motion.a>
+                </Motion.a>
               ))}
             </div>
 
@@ -138,7 +138,7 @@ const Contact = () => {
               <h4>Follow Me</h4>
               <div className="social-icons">
                 {socialLinks.map((social, index) => (
-                  <motion.a
+                  <Motion.a
                     key={index}
                     href={social.url}
                     className="social-link"
@@ -149,13 +149,13 @@ const Contact = () => {
                   >
                     <span className="social-icon">{social.icon}</span>
                     <span className="social-name">{social.name}</span>
-                  </motion.a>
+                  </Motion.a>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
 
-          <motion.div className="contact-form-container" variants={itemVariants}>
+          <Motion.div className="contact-form-container" variants={itemVariants}>
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label htmlFor="name">Name</label>
@@ -209,7 +209,7 @@ const Contact = () => {
                 />
               </div>
 
-              <motion.button
+              <Motion.button
                 type="submit"
                 className={`btn btn-primary ${isSubmitting ? 'loading' : ''}`}
                 disabled={isSubmitting}
@@ -224,22 +224,22 @@ const Contact = () => {
                 ) : (
                   'Send Message'
                 )}
-              </motion.button>
+              </Motion.button>
 
               {submitStatus === 'success' && (
-                <motion.div
+                <Motion.div
                   className="success-message"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                 >
                   ✅ Message sent successfully! I'll get back to you soon.
-                </motion.div>
+                </Motion.div>
               )}
             </form>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
-    </motion.section>
+    </Motion.section>
   );
 };
 
