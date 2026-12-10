@@ -87,47 +87,6 @@ const Skills = () => {
           </div>
         </Motion.div>
 
-        <Motion.div className="certifications-section" variants={itemVariants}>
-          <h3>Certifications & Achievements</h3>
-          <div className="certifications-grid">
-            {certifications.map((cert, index) => (
-              <Motion.div
-                key={cert.name}
-                className="certification-card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ scale: 1.02, y: -5 }}
-              >
-                <div className="cert-icon">{cert.icon}</div>
-                <div className="cert-content">
-                  <h4 className="cert-name">{cert.name}</h4>
-                  <p className="cert-issuer">{cert.issuer}</p>
-                  <span className="cert-date">{cert.date}</span>
-                </div>
-              </Motion.div>
-            ))}
-          </div>
-        </Motion.div>
-
-        <Motion.div className="skills-stats" variants={itemVariants}>
-          <div className="stat-item">
-            <span className="stat-number">5+</span>
-            <span className="stat-label">Years Coding</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">20+</span>
-            <span className="stat-label">Technologies</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">100+</span>
-            <span className="stat-label">Projects Built</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">3</span>
-            <span className="stat-label">Certifications</span>
-          </div>
-        </Motion.div>
       </div>
     </Motion.section>
   );
