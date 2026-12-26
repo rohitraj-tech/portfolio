@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
 
@@ -35,13 +36,13 @@ export function Navigation() {
             }
           }}
         >
-          <a href="#overview" className="flex items-center gap-3 text-lg font-extrabold tracking-tight" onClick={() => setOpen(false)}>
+          <Link href="/#overview" className="flex items-center gap-3 text-lg font-extrabold tracking-tight" onClick={() => setOpen(false)}>
             <span aria-hidden="true" className="flex -skew-x-18 gap-1">
               <span className="h-6 w-2 bg-amber" />
               <span className="h-6 w-2 bg-amber" />
             </span>
             {siteConfig.title}
-          </a>
+          </Link>
           <button
             ref={toggle}
             type="button"
