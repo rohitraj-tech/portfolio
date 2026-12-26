@@ -1,15 +1,14 @@
 "use client";
 
-import { gsap } from "gsap";
 import { motion } from "@/config/motion";
-import { useMotion } from "./motion/use-motion";
+import { useMotion, type MotionEngine } from "./motion/use-motion";
 import { siteConfig } from "@/config/site";
 import { homeContent } from "@/content/home";
 import { Section } from "./ui/section";
 import { PageTitle } from "./ui/page-title";
 import { ButtonLink } from "./ui/button";
 
-function revealHero(root: HTMLDivElement) {
+function revealHero(root: HTMLDivElement, { gsap }: MotionEngine) {
   if (root.getBoundingClientRect().bottom <= 0) return;
   gsap.from(root.querySelectorAll("[data-reveal]"), {
     yPercent: 110,
@@ -20,7 +19,7 @@ function revealHero(root: HTMLDivElement) {
   });
 }
 
-function heroDepth(root: HTMLDivElement) {
+function heroDepth(root: HTMLDivElement, { gsap }: MotionEngine) {
   const layer = root.querySelector(".hero-orbit");
   if (!layer) return;
   const moveX = gsap.quickTo(layer, "x", { duration: 0.8, ease: motion.ease });

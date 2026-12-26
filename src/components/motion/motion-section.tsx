@@ -1,12 +1,11 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { gsap } from "gsap";
 import { motion } from "@/config/motion";
 import { Section } from "../ui/section";
-import { useMotion } from "./use-motion";
+import { useMotion, type MotionEngine } from "./use-motion";
 
-function reveal(root: HTMLElement) {
+function reveal(root: HTMLElement, { gsap }: MotionEngine) {
   const groups = root.querySelectorAll<HTMLElement>("[data-reveal-group]");
   for (const group of groups) {
     const items = group.querySelectorAll("[data-reveal]");
@@ -22,7 +21,7 @@ function reveal(root: HTMLElement) {
   }
 }
 
-function depth(root: HTMLElement) {
+function depth(root: HTMLElement, { gsap }: MotionEngine) {
   for (const frame of root.querySelectorAll<HTMLElement>("[data-image-frame]")) {
     const layer = frame.firstElementChild;
     if (!layer) continue;

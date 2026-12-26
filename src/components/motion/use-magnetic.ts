@@ -1,11 +1,10 @@
 "use client";
 
 import { useImperativeHandle, type Ref } from "react";
-import { gsap } from "gsap";
 import { motion } from "@/config/motion";
-import { useMotion } from "./use-motion";
+import { useMotion, type MotionEngine } from "./use-motion";
 
-function magnetic(element: HTMLElement) {
+function magnetic(element: HTMLElement, { gsap }: MotionEngine) {
   const options = { duration: 0.4, ease: motion.ease };
   const x = gsap.quickTo(element, "x", options);
   const y = gsap.quickTo(element, "y", options);

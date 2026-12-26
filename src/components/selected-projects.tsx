@@ -26,7 +26,7 @@ export function SelectedProjects() {
       </div>
       <div data-reveal-group className="grid gap-5 md:grid-cols-[1.2fr_1fr]">
         {projects.map(({ slug, title, description, stack, screenshot }) => (
-          <Link data-reveal key={slug} href={`/projects/${slug}`} className="group rounded-panel">
+          <Link data-reveal key={slug} href={`/projects/${slug}`} prefetch={false} className="group rounded-panel">
             <Card className="flex h-full flex-col gap-6 overflow-hidden p-0!">
               {screenshot && (
                 <div data-image-frame className="aspect-[5/3] overflow-hidden border-b border-line bg-graphite">
@@ -35,7 +35,7 @@ export function SelectedProjects() {
                       src={screenshot.image}
                       alt={screenshot.alt}
                       fill
-                      sizes="(min-width: 1152px) 570px, (min-width: 768px) 50vw, 92vw"
+                      sizes="(min-width: 1152px) 570px, (min-width: 768px) 50vw, calc(100vw - 2.5rem)"
                       className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
                     />
                   </div>

@@ -1,11 +1,10 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "@/config/motion";
 
-type Setup<T> = (root: T) => void | (() => void);
+export type MotionEngine = typeof import("./runtime");
+type Setup<T> = (root: T, engine: MotionEngine) => void | (() => void);
 
 function limitedDevice() {
   const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
@@ -19,11 +18,27 @@ export function useMotion<T extends HTMLElement>(setup: Setup<T> | null, desktop
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root || limitedDevice()) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia(root);
-    if (setup) media.add(motion.enabled, () => setup(root));
-    if (desktop) media.add(motion.desktop, () => desktop(root));
-    return () => media.revert();
+    const preference = window.matchMedia(setup ? motion.enabled : motion.desktop);
+    let media: ReturnType<MotionEngine["gsap"]["matchMedia"]> | undefined;
+    let disposed = false;
+
+    async function load() {
+      if (!preference.matches || media) return;
+      const engine = await import("./runtime");
+      if (disposed || !root || !preference.matches || media) return;
+      media = engine.gsap.matchMedia(root);
+      if (setup) media.add(motion.enabled, () => setup(root, engine));
+      if (desktop) media.add(motion.desktop, () => desktop(root, engine));
+      preference.removeEventListener("change", load);
+    }
+
+    preference.addEventListener("change", load);
+    void load();
+    return () => {
+      disposed = true;
+      preference.removeEventListener("change", load);
+      media?.revert();
+    };
   }, [setup, desktop]);
 
   return ref;
