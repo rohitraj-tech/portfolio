@@ -76,7 +76,9 @@ export function Hero() {
           </div>
           <div className="mt-6 flex flex-wrap gap-4">
             <ButtonLink href="#projects">{homeContent.projects}</ButtonLink>
-            <ButtonLink secondary href={siteConfig.resume} download>{homeContent.resume}</ButtonLink>
+            <span className="inline-flex min-h-11 items-center rounded-control border border-line px-5 text-sm font-bold text-muted">
+              {homeContent.resume}
+            </span>
           </div>
         </div>
         <a href="#projects" aria-label="Scroll to projects" className="group flex min-h-11 items-center gap-3 self-start text-sm text-muted hover:text-amber">

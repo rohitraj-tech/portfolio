@@ -32,8 +32,4 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Create a synthetic PDF for the download test
-        run: |
-          mkdir -p public
-          npx playwright pdf "data:text/html,Portfolio%20CI%20fixture" public/Rohit-Raj-Resume.pdf
       - run: npm test

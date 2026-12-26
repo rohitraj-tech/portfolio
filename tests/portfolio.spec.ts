@@ -1,5 +1,4 @@
 import { expect, test as base } from "@playwright/test";
-import { readFile } from "node:fs/promises";
 
 const origin = process.env.SITE_URL?.replace(/\/$/, "");
 const paths = ["/", "/projects/resumelens-ai", "/projects/sketchboard"];
@@ -48,14 +47,12 @@ test("project navigation and repository links", async ({ page }) => {
   await expect(page).toHaveURL(/#projects$/);
 });
 
-test("resume download matches the local PDF", async ({ page }) => {
-  const download = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download Resume" }).click();
-  const file = await download;
-  expect(file.suggestedFilename()).toBe("Rohit-Raj-Resume.pdf");
-  const bytes = await readFile(await file.path());
-  expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
-  expect(bytes.equals(await readFile("public/Rohit-Raj-Resume.pdf"))).toBe(true);
+test("resume stays private and contact links are available", async ({ page, request }) => {
+  await expect(page.getByText("Resume Coming Soon")).toBeVisible();
+  await expect(page.locator("a[download]")).toHaveCount(0);
+  expect((await request.get("/Rohit-Raj-Resume.pdf")).status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "About Me." })).toBeVisible();
+  await expect(page.locator("#contact a").first()).toHaveAttribute("href", profiles[1]);
 });
 
 test("mobile menu, keyboard focus and reduced motion", async ({ page }) => {

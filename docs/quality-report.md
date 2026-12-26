@@ -28,4 +28,4 @@ The three pages have distinct titles, descriptions and Open Graph metadata. The 
 
 The reserved test origin `https://portfolio.example` produced matching canonical and Open Graph URLs, three sitemap locations and a robots sitemap reference. The final build used no test origin. No verified public deployment address was available. Set `SITE_URL` to the actual HTTPS origin before building to publish those URLs and the social image reference. Until then the sitemap is empty and robots.txt allows crawling without advertising it.
 
-The approved resume is excluded from Git. A fresh deployment needs `public/Rohit-Raj-Resume.pdf` before the build. This file is publicly downloadable and includes contact details. Public hosting and its response headers remain unverified.
+The earlier download test has been replaced with a privacy check. The current portfolio shows “Resume Coming Soon” and the former PDF URL must return 404. Keep the PDF outside the public directory. Public hosting and its response headers remain unverified.

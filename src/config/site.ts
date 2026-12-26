@@ -1,9 +1,15 @@
+const linkedin = "https://linkedin.com/in/rohit-raj-sde";
+
 export const siteConfig = {
   title: "Rohit Raj",
   language: "en",
-  resume: "/Rohit-Raj-Resume.pdf",
+  contact: {
+    linkedin,
+    instagram: null as string | null,
+    email: null as string | null,
+  },
   navigation: [
     { label: "GitHub", href: "https://github.com/rohitraj-tech" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/rohit-raj-sde" },
+    { label: "LinkedIn", href: linkedin },
   ],
 } as const;

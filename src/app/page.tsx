@@ -3,6 +3,8 @@ import { SelectedProjects } from "@/components/selected-projects";
 import { siteConfig } from "@/config/site";
 import { pageMetadata, siteOrigin } from "@/config/seo";
 import { homeContent } from "@/content/home";
+import { MotionSection } from "@/components/motion/motion-section";
+import { ButtonLink } from "@/components/ui/button";
 
 export const metadata = pageMetadata(
   "/",
@@ -20,6 +22,8 @@ const person = {
 };
 
 export default function HomePage() {
+  const { linkedin, instagram, email } = siteConfig.contact;
+
   return (
     <>
       <script
@@ -28,6 +32,28 @@ export default function HomePage() {
       />
       <Hero />
       <SelectedProjects />
+      <MotionSection id="about" aria-labelledby="about-heading" className="border-t border-line">
+        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr]">
+          <div data-reveal-group className="space-y-5">
+            <h2 id="about-heading" data-reveal className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+              About Me<span className="text-amber">.</span>
+            </h2>
+            {homeContent.about.map((paragraph) => (
+              <p key={paragraph} data-reveal className="text-lg leading-relaxed text-muted">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <div id="contact" data-reveal-group className="space-y-5 md:justify-self-end">
+            <h2 data-reveal className="text-3xl font-bold tracking-tight">Contact</h2>
+            <div data-reveal className="flex flex-wrap gap-3">
+              <ButtonLink secondary href={linkedin}>LinkedIn ↗</ButtonLink>
+              {instagram && <ButtonLink secondary href={instagram}>Instagram ↗</ButtonLink>}
+              {email && <ButtonLink secondary href={`mailto:${email}`}>{email}</ButtonLink>}
+            </div>
+          </div>
+        </div>
+      </MotionSection>
     </>
   );
 }
