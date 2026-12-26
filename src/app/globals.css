@@ -11,12 +11,13 @@
   --radius-panel: 1rem;
   --radius-control: 0.5rem;
   --shadow-panel: 0 16px 48px #0003;
-  --text-display: clamp(3rem, 12vw, 9rem);
+  --text-display: clamp(3rem, 18vw, 13rem);
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.07em;
 }
 
 :root {
+  --nav-height: 5rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section-space: clamp(4rem, 10vw, 9rem);
 }
@@ -34,6 +35,39 @@ body {
 
 section {
   padding-block: var(--section-space);
+}
+
+.hero {
+  min-height: calc(100svh - var(--nav-height) - 1px);
+  padding-block: 2rem 1rem;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: clamp(24rem, 65vw, 66rem);
+  aspect-ratio: 1;
+  right: -9%;
+  top: 50%;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffb65418, transparent 65%);
+  border: 1px solid #ffb65455;
+  box-shadow: inset 0 0 80px #ffb6540c;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  border: 1px solid #ffb65438;
+  transform: rotate(-36deg) scaleX(.48);
+}
+
+.hero-orbit::after {
+  transform: rotate(-36deg) scaleX(.78);
+  border-color: #ffb65488;
 }
 
 :focus-visible {

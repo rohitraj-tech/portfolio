@@ -3,6 +3,7 @@ node_modules/
 out/
 coverage/
 .npm-cache/
+public/Rohit-Raj-Resume.pdf
 *.log
 *.tsbuildinfo
 next-env.d.ts

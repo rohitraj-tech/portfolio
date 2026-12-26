@@ -24,7 +24,7 @@ export function Navigation() {
         <nav
           ref={nav}
           aria-label="Main"
-          className="flex min-h-20 items-center justify-between"
+          className="flex h-(--nav-height) items-center justify-between"
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
           }}

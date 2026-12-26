@@ -1,39 +1,19 @@
-import { PageTitle } from "@/components/ui/page-title";
-import { homeContent } from "@/content/home";
+import { Hero } from "@/components/hero";
 import { Section } from "@/components/ui/section";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
 
 export default function HomePage() {
   return (
-    <Section id="overview">
-      <PageTitle>
-        {homeContent.heading}<span className="text-amber">.</span>
-      </PageTitle>
-      <div id="palette" tabIndex={-1} className="mt-16 max-w-xl scroll-mt-8">
-        <Card>
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-bold">{homeContent.palette}</h2>
-            <Button popoverTarget="color-values">Color tokens</Button>
-          </div>
-          <div className="mt-6 flex overflow-hidden rounded-control border border-line">
-            {homeContent.colors.map((color) => (
-              <span key={color} className="h-12 flex-1" style={{ background: `var(--color-${color.toLowerCase()})` }} />
-            ))}
-          </div>
-          <div id="color-values" popover="auto" className="m-auto w-80 max-w-[90vw] rounded-panel border border-line bg-panel p-6 text-ink shadow-panel backdrop:bg-black/60">
-            <dl className="mb-5 space-y-3">
-              {homeContent.colors.map((color) => (
-                <div key={color} className="flex justify-between">
-                  <dt>{color}</dt>
-                  <dd className="font-mono text-muted">--color-{color.toLowerCase()}</dd>
-                </div>
-              ))}
-            </dl>
-            <Button popoverTarget="color-values" popoverTargetAction="hide">Close</Button>
-          </div>
-        </Card>
-      </div>
-    </Section>
+    <>
+      <Hero />
+      <Section id="projects" tabIndex={-1} className="border-t border-line">
+        <h2 className="mb-8 text-4xl font-bold tracking-tight">Projects</h2>
+        {siteConfig.projects.map(({ label, href }) => (
+          <a key={href} href={href} className="flex justify-between border-b border-line py-5 text-xl font-semibold hover:text-amber">
+            {label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </Section>
+    </>
   );
 }

@@ -1,7 +1,8 @@
 # Portfolio
 
 Next.js App Router with strict TypeScript, Tailwind CSS and ESLint.
-The home route currently displays a placeholder title.
+The home route displays the hero and project links.
+For the resume download, place the approved PDF at `public/Rohit-Raj-Resume.pdf` before building. Git ignores this file because it contains personal contact details. The site serves it publicly when present.
 
 ## Local development
 

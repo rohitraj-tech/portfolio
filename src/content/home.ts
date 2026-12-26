@@ -1,5 +1,5 @@
 export const homeContent = {
-  heading: "Portfolio",
-  palette: "Palette",
-  colors: ["Graphite", "Panel", "Ink", "Muted", "Amber"],
+  role: "Software Developer",
+  projects: "View Projects",
+  resume: "Download Resume",
 } as const;
