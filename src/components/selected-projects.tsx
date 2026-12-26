@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects, type Project } from "@/content/projects";
 import { Card } from "./ui/card";
-import { Section } from "./ui/section";
-import { ProjectReveal } from "./project-reveal";
+import { MotionSection } from "./motion/motion-section";
 
 export function ProjectStack({ stack }: { stack: Project["stack"] }) {
   return (
@@ -19,23 +18,27 @@ export function ProjectStack({ stack }: { stack: Project["stack"] }) {
 
 export function SelectedProjects() {
   return (
-    <Section id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="border-t border-line">
-      <h2 id="projects-heading" className="mb-9 text-4xl font-extrabold tracking-tight sm:text-6xl">
-        Selected Projects<span className="text-amber">.</span>
-      </h2>
-      <ProjectReveal>
+    <MotionSection id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="border-t border-line">
+      <div data-reveal-group>
+        <h2 id="projects-heading" data-reveal className="mb-9 text-4xl font-extrabold tracking-tight sm:text-6xl">
+          Selected Projects<span className="text-amber">.</span>
+        </h2>
+      </div>
+      <div data-reveal-group className="grid gap-5 md:grid-cols-[1.2fr_1fr]">
         {projects.map(({ slug, title, description, stack, screenshot }) => (
-          <Link key={slug} href={`/projects/${slug}`} className="group rounded-panel">
+          <Link data-reveal key={slug} href={`/projects/${slug}`} className="group rounded-panel">
             <Card className="flex h-full flex-col gap-6 overflow-hidden p-0!">
               {screenshot && (
-                <div className="relative aspect-[5/3] overflow-hidden border-b border-line bg-graphite">
-                  <Image
-                    src={screenshot.image}
-                    alt={screenshot.alt}
-                    fill
-                    sizes="(min-width: 1152px) 570px, (min-width: 768px) 50vw, 92vw"
-                    className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
-                  />
+                <div data-image-frame className="aspect-[5/3] overflow-hidden border-b border-line bg-graphite">
+                  <div className="relative h-full">
+                    <Image
+                      src={screenshot.image}
+                      alt={screenshot.alt}
+                      fill
+                      sizes="(min-width: 1152px) 570px, (min-width: 768px) 50vw, 92vw"
+                      className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
+                    />
+                  </div>
                 </div>
               )}
               <div className="flex flex-1 flex-col gap-4 px-6 pb-7 first:pt-6">
@@ -49,7 +52,7 @@ export function SelectedProjects() {
             </Card>
           </Link>
         ))}
-      </ProjectReveal>
-    </Section>
+      </div>
+    </MotionSection>
   );
 }
