@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+@theme {
+  --color-graphite: #101113;
+  --color-panel: #191a1d;
+  --color-ink: #faf8f3;
+  --color-muted: #b9b9bd;
+  --color-line: #393a3e;
+  --color-amber: #ffb654;
+  --color-highlight: #ffce88;
+  --radius-panel: 1rem;
+  --radius-control: 0.5rem;
+  --shadow-panel: 0 16px 48px #0003;
+  --text-display: clamp(3rem, 12vw, 9rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.07em;
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4rem, 10vw, 9rem);
+}
+
+body {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  background-color: var(--color-graphite);
+  color: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse at 70% 20%, #ffac3514, transparent 48%),
+    linear-gradient(#ffffff06 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+}
+
+section {
+  padding-block: var(--section-space);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
