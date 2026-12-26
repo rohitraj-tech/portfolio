@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { PageLayout } from "@/components/layout/page-layout";
@@ -10,10 +9,6 @@ const manrope = localFont({
   weight: "200 800",
   variable: "--font-manrope",
 });
-
-export const metadata: Metadata = {
-  title: siteConfig.title,
-};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

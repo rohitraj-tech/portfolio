@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/config/seo";
+import { siteConfig } from "@/config/site";
 import { ProjectStack } from "@/components/selected-projects";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -22,7 +24,7 @@ async function getProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const project = await getProject(params);
-  return { title: `${project.title} | Rohit Raj`, description: project.description };
+  return pageMetadata(`/projects/${project.slug}`, `${project.title} | ${siteConfig.title}`, project.description);
 }
 
 export default async function ProjectPage({ params }: Props) {

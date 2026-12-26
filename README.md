@@ -14,6 +14,9 @@ Use Node.js 24 LTS and npm. Run `npm ci` followed by `npm run dev` and open http
 - `npm run typecheck` generates route types and checks TypeScript.
 - `npm run build` creates the production build.
 - `npm start` serves the production build.
+- After building, run `npm test` with Google Chrome installed and the resume PDF present. Playwright starts the local production server on port 3100.
+
+Set `SITE_URL` to the verified public HTTPS origin before building for deployment. Without it, the sitemap is empty and canonical URLs, social URLs and the robots sitemap reference are omitted.
 
 ## Structure
 
