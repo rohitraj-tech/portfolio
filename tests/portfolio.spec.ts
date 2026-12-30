@@ -53,6 +53,8 @@ test("resume stays private and contact links are available", async ({ page, requ
   expect((await request.get("/Rohit-Raj-Resume.pdf")).status()).toBe(404);
   await expect(page.getByRole("heading", { name: "About Me." })).toBeVisible();
   await expect(page.locator("#contact a").first()).toHaveAttribute("href", profiles[1]);
+  const email = page.getByRole("link", { name: "rajrohit77027@gmail.com" });
+  await expect(email).toHaveAttribute("href", "mailto:rajrohit77027@gmail.com");
 });
 
 test("mobile menu, keyboard focus and reduced motion", async ({ page }) => {

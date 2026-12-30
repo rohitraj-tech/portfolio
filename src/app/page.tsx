@@ -49,7 +49,7 @@ export default function HomePage() {
             <div data-reveal className="flex flex-wrap gap-3">
               <ButtonLink secondary href={linkedin}>LinkedIn ↗</ButtonLink>
               {instagram && <ButtonLink secondary href={instagram}>Instagram ↗</ButtonLink>}
-              {email && <ButtonLink secondary href={`mailto:${email}`}>{email}</ButtonLink>}
+              <ButtonLink secondary href={`mailto:${email}`} className="max-w-full break-all">{email}</ButtonLink>
             </div>
           </div>
         </div>

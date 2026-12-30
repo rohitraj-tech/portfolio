@@ -6,7 +6,7 @@ export const siteConfig = {
   contact: {
     linkedin,
     instagram: null as string | null,
-    email: null as string | null,
+    email: "rajrohit77027@gmail.com",
   },
   navigation: [
     { label: "GitHub", href: "https://github.com/rohitraj-tech" },
