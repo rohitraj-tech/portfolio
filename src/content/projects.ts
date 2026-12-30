@@ -4,7 +4,9 @@ import sketchBoard from "./sketchboard.webp";
 import analysis from "./resumelens-analysis.png";
 import editor from "./sketchboard-light.png";
 
-type Screenshot = { image: StaticImageData; alt: string; label: string };
+import { additionalProjects } from "./additional-projects";
+
+export type Screenshot = { image: StaticImageData; alt: string; label: string };
 
 export interface Project {
   slug: string;
@@ -14,10 +16,10 @@ export interface Project {
   features: string[];
   challenge: string;
   approach: string;
-  screenshots: [Screenshot, ...Screenshot[]];
-  evidence: { title: string; summary: string; report: string };
+  screenshots: Screenshot[];
+  evidence?: { title: string; summary: string; report: string };
   skills: { area: string; example: string; tools: string[] }[];
-  github: string;
+  github: string | null;
   // Null marks a missing asset or an unverified demo URL.
   demo: string | null;
 }
@@ -111,4 +113,5 @@ export const projects: Project[] = [
     github: "https://github.com/rohitraj-tech/SketchBoard",
     demo: null,
   },
+  ...additionalProjects,
 ];

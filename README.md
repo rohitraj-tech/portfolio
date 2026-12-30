@@ -1,6 +1,6 @@
 # Rohit Raj · Software Developer
 
-Next.js 16 App Router, React 19, strict TypeScript and Tailwind CSS. The portfolio includes a responsive hero, project previews and case studies for ResumeLens AI and SketchBoard. GSAP, ScrollTrigger and Lenis provide motion on supported devices. Keyboard and touch navigation use native scrolling, and reduced-motion mode skips animation.
+Next.js 16 App Router, React 19, strict TypeScript and Tailwind CSS. The portfolio includes a responsive hero, 25 project cards and case studies, including ResumeLens AI, SketchBoard, RaagOne and the E-commerce QA Suite. GSAP, ScrollTrigger and Lenis provide motion on supported devices. Keyboard and touch navigation use native scrolling, and reduced-motion mode skips animation.
 
 ## Local development
 
@@ -36,4 +36,4 @@ Import the repository as a Next.js project. Select the branch containing this ap
 | --- | --- |
 | `SITE_URL` | Verified public HTTPS origin without a path. Required for canonical URLs, social URLs and sitemap entries. |
 
-After deployment, verify `/`, `/projects/resumelens-ai`, `/projects/sketchboard`, `/robots.txt`, `/sitemap.xml` and `/social-card`. Check that all three canonical URLs use the production domain and that `/Rohit-Raj-Resume.pdf` returns 404.
+After deployment, verify `/`, `/projects/resumelens-ai`, `/projects/sketchboard`, `/robots.txt`, `/sitemap.xml` and `/social-card`. Check that all canonical URLs use the production domain and that `/Rohit-Raj-Resume.pdf` returns 404.

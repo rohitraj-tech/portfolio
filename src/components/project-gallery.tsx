@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Project } from "@/content/projects";
 
-export function ProjectGallery({ screenshots }: Pick<Project, "screenshots">) {
+export function ProjectGallery({ screenshots }: { screenshots: [Project["screenshots"][number], ...Project["screenshots"]] }) {
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);

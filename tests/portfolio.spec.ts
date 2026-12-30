@@ -1,7 +1,7 @@
 import { expect, test as base } from "@playwright/test";
 
 const origin = process.env.SITE_URL?.replace(/\/$/, "");
-const paths = ["/", "/projects/resumelens-ai", "/projects/sketchboard"];
+const paths = ["/", "/projects/resumelens-ai", "/projects/sketchboard", "/projects/raagone"];
 const profiles = ["https://github.com/rohitraj-tech", "https://linkedin.com/in/rohit-raj-sde"];
 
 const test = base.extend<{ checkBrowser: void }>({
@@ -178,12 +178,16 @@ test("galleries, keyboard zoom, test reports and next project", async ({ page })
     await page.setViewportSize({ width: 360, height: 740 });
     await page.getByRole("link", { name: /Next project/ }).click();
   }
-  await expect(page).toHaveURL(paths[1]);
+  await expect(page).toHaveURL(paths[3]);
 });
 
 test("metadata, landmarks and accessible images", async ({ page }) => {
   const titles = new Set<string>();
-  for (const path of paths) {
+  const projectPaths = await page.locator("#projects a").evaluateAll(links =>
+    links.map(link => link.getAttribute("href") ?? ""),
+  );
+  expect(projectPaths).toHaveLength(25);
+  for (const path of ["/", ...projectPaths]) {
     await page.goto(path);
     await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page.getByRole("navigation")).toHaveCount(1);
@@ -213,7 +217,7 @@ test("metadata, landmarks and accessible images", async ({ page }) => {
       expect(person.url).toBe(origin && origin + "/");
     }
   }
-  expect(titles.size).toBe(paths.length);
+  expect(titles.size).toBe(projectPaths.length + 1);
 });
 
 test("crawler files, social image and production headers", async ({ request }) => {
@@ -231,7 +235,8 @@ test("crawler files, social image and production headers", async ({ request }) =
   expect(robots.ok() && sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
   const locations = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), match => match[1]);
-  expect(locations).toEqual(origin ? paths.map(path => origin + path) : []);
+  const cards = Array.from((await home.text()).matchAll(/href="(\/projects\/[^"]+)"/g), match => match[1]);
+  expect(locations).toEqual(origin ? ["/", ...new Set(cards)].map(path => origin + path) : []);
   const rules = await robots.text();
   if (origin) expect(rules).toContain(origin + "/sitemap.xml");
   else expect(rules).not.toContain("Sitemap:");
