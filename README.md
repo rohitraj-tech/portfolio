@@ -1,6 +1,6 @@
 # Rohit Raj · Software Developer
 
-Next.js 16 App Router, React 19, strict TypeScript and Tailwind CSS. The portfolio includes a responsive hero, 25 project cards and case studies, including ResumeLens AI, SketchBoard, RaagOne and the E-commerce QA Suite. GSAP, ScrollTrigger and Lenis provide motion on supported devices. Keyboard and touch navigation use native scrolling, and reduced-motion mode skips animation.
+Next.js 16 App Router, React 19, strict TypeScript and Tailwind CSS. The portfolio includes a responsive hero, four featured flashcards for ResumeLens AI, SketchBoard, RaagOne and the E-commerce QA Suite, plus an expandable list of 21 other projects. All 25 have case studies. GSAP, ScrollTrigger and Lenis provide motion on supported devices. Keyboard and touch navigation use native scrolling, and reduced-motion mode skips animation.
 
 ## Local development
 

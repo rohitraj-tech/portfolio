@@ -54,7 +54,7 @@ test("project flip responds to click, keyboard and touch", async ({ page, browse
 test("each flashcard reveals its answer and matching case study", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const cards = page.locator("#projects button[aria-controls]");
-  await expect(cards).toHaveCount(25);
+  await expect(cards).toHaveCount(4);
   for (const card of await cards.all()) {
     const slug = await card.getAttribute("aria-controls");
     const question = page.locator(`#${slug}-question`);
@@ -67,6 +67,23 @@ test("each flashcard reveals its answer and matching case study", async ({ page 
     await page.keyboard.press("Escape");
     await expect(card).toHaveAttribute("aria-expanded", "false");
   }
+});
+
+test("other projects stay collapsed until requested", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const list = page.locator("#projects details");
+  const toggle = list.locator("summary");
+  const links = list.getByRole("link");
+  await expect(links).toHaveCount(0);
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(links).toHaveCount(21);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.keyboard.press("Space");
+  await expect(links).toHaveCount(0);
+  await toggle.click();
+  await links.first().click();
+  await expect(page).toHaveURL("/projects/railflow");
 });
 
 test("project navigation and repository links", async ({ page }) => {
