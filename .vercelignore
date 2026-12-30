@@ -1,0 +1,14 @@
+.git/
+node_modules/
+.next/
+.npm-cache/
+.private/
+test-results/
+playwright-report/
+.env*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+public/Rohit-Raj-Resume.pdf
