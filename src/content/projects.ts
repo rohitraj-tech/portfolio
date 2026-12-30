@@ -16,6 +16,7 @@ export interface Project {
   features: string[];
   challenge: string;
   approach: string;
+  flashcard: { question: string; headline: string; answer: string };
   screenshots: Screenshot[];
   evidence?: { title: string; summary: string; report: string };
   skills: { area: string; example: string; tools: string[] }[];
@@ -27,6 +28,11 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "resumelens-ai",
+    flashcard: {
+      question: "How can applicants verify a skill match?",
+      headline: "Trace it to the source.",
+      answer: "Each match links to a quote and its position in the resume. Applicants can check the evidence before accepting a suggestion.",
+    },
     title: "ResumeLens AI",
     description: "Compare a resume with a job description and trace each skill match back to the original text.",
     stack: ["React", "Express", "MongoDB", "BullMQ", "Redis"],
@@ -71,6 +77,11 @@ export const projects: Project[] = [
   },
   {
     slug: "sketchboard",
+    flashcard: {
+      question: "What happens when two people edit the same shape offline?",
+      headline: "Keep both edits for review.",
+      answer: "IndexedDB queues changes on each device. On reconnect, the server checks the shape's version. If both people changed it, they can choose which edit to keep.",
+    },
     title: "SketchBoard",
     description: "A browser whiteboard for drawing offline and collaborating on shared diagrams.",
     stack: ["React", "TypeScript", "Canvas 2D", "IndexedDB", "Socket.IO"],

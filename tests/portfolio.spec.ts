@@ -51,6 +51,24 @@ test("project flip responds to click, keyboard and touch", async ({ page, browse
   }
 });
 
+test("each flashcard reveals its answer and matching case study", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const cards = page.locator("#projects button[aria-controls]");
+  await expect(cards).toHaveCount(25);
+  for (const card of await cards.all()) {
+    const slug = await card.getAttribute("aria-controls");
+    const question = page.locator(`#${slug}-question`);
+    await expect(question).toHaveText(/\?$/);
+    await card.focus();
+    await page.keyboard.press("Space");
+    const answer = page.locator(`#${slug}`);
+    await expect(answer.getByRole("heading")).toBeVisible();
+    await expect(answer.getByRole("link")).toHaveAttribute("href", `/projects/${slug}`);
+    await page.keyboard.press("Escape");
+    await expect(card).toHaveAttribute("aria-expanded", "false");
+  }
+});
+
 test("project navigation and repository links", async ({ page }) => {
   await page.getByRole("link", { name: "View Projects" }).click();
   await expect(page).toHaveURL(/#projects$/);

@@ -2,7 +2,7 @@ import type { Project, Screenshot } from "./projects";
 import player from "./raagone.png";
 import dashboard from "./qualityops.png";
 
-type Entry = Pick<Project, "slug" | "title" | "description" | "stack" | "challenge" | "approach" | "features"> & {
+type Entry = Pick<Project, "slug" | "title" | "description" | "stack" | "challenge" | "flashcard" | "approach" | "features"> & {
   repo?: string;
   preview?: Screenshot;
 };
@@ -12,6 +12,11 @@ const web = ["HTML", "CSS", "JavaScript"];
 const entries: Entry[] = [
   {
     slug: "raagone", title: "RaagOne", repo: "RaagOne",
+    flashcard: {
+      question: "What happens when a train enters a dead zone?",
+      headline: "Pause unavailable streams.",
+      answer: "RaagOne checks which tracks are ready offline and offers to resume unavailable streams when the connection returns.",
+    },
     description: "An offline music player for personal audio files with a listening data budget.",
     stack: ["React", "TypeScript", "IndexedDB", "Vite"],
     challenge: "A stream can stop when a journey takes the listener out of coverage.",
@@ -21,6 +26,11 @@ const entries: Entry[] = [
   },
   {
     slug: "ecommerce-qa", title: "E-commerce QA Suite", repo: "ecommerce-qa-automation-suite",
+    flashcard: {
+      question: "How do you trace a failed checkout?",
+      headline: "Follow the test evidence.",
+      answer: "Selenium page objects capture the shopping flow. QualityOps brings test results and defect reports together for review.",
+    },
     description: "Manual and automated checks for the SauceDemo shopping and checkout flow.",
     stack: ["Selenium", "Mocha", "JavaScript", "Newman"],
     challenge: "A checkout failure needs a reproducible path from the customer action to the test result.",
@@ -30,6 +40,11 @@ const entries: Entry[] = [
   },
   {
     slug: "railflow", title: "RailFlow",
+    flashcard: {
+      question: "Can two passengers book the same seat?",
+      headline: "Lock the seat during booking.",
+      answer: "PostgreSQL row locks and constraints protect the reservation. Retrying the same request avoids duplicate bookings.",
+    },
     description: "A railway reservation simulator exploring concurrent seat bookings.",
     stack: ["React", "Express", "PostgreSQL", "Prisma"],
     challenge: "Two requests may try to book the same seat at the same time.",
@@ -38,6 +53,11 @@ const entries: Entry[] = [
   },
   {
     slug: "smart-delivery", title: "Smart Delivery",
+    flashcard: {
+      question: "How does a customer track a moving driver?",
+      headline: "Use a room for each order.",
+      answer: "Socket.IO sends location updates to authorized participants. Redis caches order reads with MongoDB as a fallback.",
+    },
     description: "Track orders, assign drivers and calculate delivery routes.",
     stack: ["React", "Express", "MongoDB", "Redis", "Socket.IO"],
     challenge: "Customers need current delivery status while drivers update their position.",
@@ -46,6 +66,11 @@ const entries: Entry[] = [
   },
   {
     slug: "suraksha-ai", title: "SurakshaAI",
+    flashcard: {
+      question: "How does a suspicious message become safety advice?",
+      headline: "Translate the result into guidance.",
+      answer: "Express passes the message to a research detector. The interface explains its result and offers reporting guidance.",
+    },
     description: "A research tool for checking suspicious messages and job offers.",
     stack: ["React", "TypeScript", "Express", "FastAPI"],
     challenge: "A user needs guidance when a message looks suspicious or the detector is uncertain.",
@@ -54,6 +79,11 @@ const entries: Entry[] = [
   },
   {
     slug: "saas-analytics", title: "SaaS Analytics",
+    flashcard: {
+      question: "How can teams compare trends across dates?",
+      headline: "Filter each team's data.",
+      answer: "The dashboard groups records by organization and plots the selected date range in interactive charts.",
+    },
     description: "An analytics dashboard for exploring organization data from CSV files.",
     stack: ["React", "Express", "MongoDB", "Recharts"],
     challenge: "Teams need to compare trends over time while keeping organization data separate.",
@@ -62,6 +92,11 @@ const entries: Entry[] = [
   },
   {
     slug: "realtime-chat", title: "Real-time Chat",
+    flashcard: {
+      question: "How can a chat feel live and keep its history?",
+      headline: "Separate events from storage.",
+      answer: "Socket.IO delivers live messages and typing indicators. PostgreSQL stores conversations for later.",
+    },
     description: "Direct and group conversations with typing indicators and saved messages.",
     stack: ["React", "Express", "Socket.IO", "PostgreSQL"],
     challenge: "Participants need live updates and access to earlier messages.",
@@ -70,6 +105,11 @@ const entries: Entry[] = [
   },
   {
     slug: "ai-skill-agent", title: "AI Skill Agent",
+    flashcard: {
+      question: "Which skills should a learner practice next?",
+      headline: "Start with the gaps.",
+      answer: "The agent compares current skills with role requirements and uses the missing skills to outline a learning plan.",
+    },
     description: "A learning assistant that compares existing skills with role requirements.",
     stack: ["Python", "Streamlit", "OpenAI"],
     challenge: "A list of role requirements can leave learners unsure where to start.",
@@ -78,6 +118,11 @@ const entries: Entry[] = [
   },
   {
     slug: "ai-resume-analyzer", title: "AI Resume Analyzer",
+    flashcard: {
+      question: "Where does resume analysis happen?",
+      headline: "Behind a Python API.",
+      answer: "The client sends requests to a FastAPI service. The project documents the analysis workflow and API endpoints.",
+    },
     description: "A resume analysis application with a Python API and OpenAI integration.",
     stack: ["Python", "FastAPI", "OpenAI", "Docker"],
     challenge: "Resume processing needs a clear contract between the interface and analysis service.",
@@ -86,6 +131,11 @@ const entries: Entry[] = [
   },
   {
     slug: "online-store", title: "All-in-one Store",
+    flashcard: {
+      question: "How does a shopper track an order after checkout?",
+      headline: "Connect orders to the storefront.",
+      answer: "Express routes and Mongoose models connect the order records to the customer's order history.",
+    },
     description: "A shopping application with product discovery, carts and order management.",
     stack: ["Express", "Node.js", "Mongoose"],
     challenge: "Shoppers need to find products and keep track of selections through checkout.",
@@ -94,6 +144,11 @@ const entries: Entry[] = [
   },
   {
     slug: "resume-ai-demo", title: "ResumeAI Prototype", repo: "AI---Resume",
+    flashcard: {
+      question: "How can someone try a resume review before analysis is ready?",
+      headline: "Simulate the workflow.",
+      answer: "The browser checks the file selection and shows predefined results so visitors can explore the review steps.",
+    },
     description: "A browser prototype for exploring a resume review workflow with sample results.",
     stack: web,
     challenge: "A candidate needs to understand the steps between uploading a document and reading suggestions.",
@@ -102,6 +157,11 @@ const entries: Entry[] = [
   },
   {
     slug: "drawing-board", title: "Drawing Board",
+    flashcard: {
+      question: "How can artists switch tools mid-sketch?",
+      headline: "Use keyboard shortcuts.",
+      answer: "The editor maps keys to drawing tools and renders shapes and connectors on a canvas.",
+    },
     description: "A canvas editor for sketching diagrams with shapes and keyboard shortcuts.",
     stack: ["React", "Canvas 2D", "Socket.IO"],
     challenge: "Switching tools can interrupt diagram drawing.",
@@ -110,6 +170,11 @@ const entries: Entry[] = [
   },
   {
     slug: "react-todo", title: "Smart React TODO",
+    flashcard: {
+      question: "How can users find unfinished tasks quickly?",
+      headline: "Filter by completion.",
+      answer: "React updates the visible list as tasks change. Browser storage keeps each user's tasks between visits.",
+    },
     description: "A task manager with priorities, filters and browser storage.",
     stack: ["React", "JavaScript", "localStorage"],
     challenge: "A long list makes pending tasks difficult to find.",
@@ -118,6 +183,11 @@ const entries: Entry[] = [
   },
   {
     slug: "quizmaster", title: "QuizMaster Pro",
+    flashcard: {
+      question: "What happens when a player gets stuck?",
+      headline: "Offer a hint or a skip.",
+      answer: "Each question has a countdown. Players can skip a question or spend one of three hints per quiz.",
+    },
     description: "A timed quiz with category selection, difficulty levels and hints.",
     stack: web,
     challenge: "Players need to manage time while deciding whether to skip a question.",
@@ -126,6 +196,11 @@ const entries: Entry[] = [
   },
   {
     slug: "weather", title: "Weather App", repo: "weather-main",
+    flashcard: {
+      question: "How can visitors check another city's forecast?",
+      headline: "Combine location and search.",
+      answer: "The app can look up local conditions or use a city name to show a five-day forecast.",
+    },
     description: "Current conditions and five-day forecasts for cities around the world.",
     stack: ["JavaScript", "OpenWeatherMap", "Geolocation"],
     challenge: "Visitors may want local weather or a forecast for a different city.",
@@ -134,6 +209,11 @@ const entries: Entry[] = [
   },
   {
     slug: "techflow", title: "TechFlow", repo: "Landing-page",
+    flashcard: {
+      question: "How does a landing page adapt to a phone?",
+      headline: "Let the layout respond.",
+      answer: "Responsive CSS adjusts the page to the screen width. JavaScript handles interactions.",
+    },
     description: "A responsive landing page for a fictional technology company.",
     stack: web,
     challenge: "Business information needs to stay readable on small and large screens.",
@@ -142,6 +222,11 @@ const entries: Entry[] = [
   },
   {
     slug: "brewcraft", title: "BrewCraft Coffee",
+    flashcard: {
+      question: "How does a coffee storefront fit different screens?",
+      headline: "Adapt the layout.",
+      answer: "Responsive styles keep the brand presentation consistent. Unit tests cover JavaScript interactions.",
+    },
     description: "A responsive storefront concept for a coffee brand.",
     stack: web,
     challenge: "A coffee brand needs a consistent presentation across phone and desktop layouts.",
@@ -150,6 +235,11 @@ const entries: Entry[] = [
   },
   {
     slug: "namma-mela", title: "Namma Mela", repo: "Namma-Mela",
+    flashcard: {
+      question: "How could a theatre share today's play with fans?",
+      headline: "Pair announcements with posters.",
+      answer: "The concept lets a manager publish the cast and play. Fans can see the poster and simulate a reservation.",
+    },
     description: "A rural theatre box-office concept for play announcements and simulated reservations.",
     stack: ["Product concept"],
     challenge: "Theatre audiences need a way to see the day’s play and cast before visiting.",
@@ -158,6 +248,11 @@ const entries: Entry[] = [
   },
   {
     slug: "holi", title: "Happy Holi",
+    flashcard: {
+      question: "How can a greeting respond to a visitor?",
+      headline: "Start a burst at the click.",
+      answer: "The page uses the click position to place a burst of color on the dark background.",
+    },
     description: "An interactive festival greeting with colorful particle bursts.",
     stack: web,
     challenge: "A digital greeting should respond to visitor input.",
@@ -166,6 +261,11 @@ const entries: Entry[] = [
   },
   {
     slug: "calculator", title: "Calculator", repo: "calci",
+    flashcard: {
+      question: "How can flat keys look raised?",
+      headline: "Use light and shadow.",
+      answer: "CSS shadows give each key depth. JavaScript handles arithmetic input.",
+    },
     description: "A responsive calculator with raised keys and a gradient interface.",
     stack: web,
     challenge: "Calculator controls need to remain clear on narrow screens.",
@@ -174,6 +274,11 @@ const entries: Entry[] = [
   },
   {
     slug: "clock", title: "Browser Clock", repo: "clock",
+    flashcard: {
+      question: "How does a clock stay current without a reload?",
+      headline: "Update the display in place.",
+      answer: "JavaScript refreshes the displayed time while the page stays open.",
+    },
     description: "A browser clock built with HTML, CSS and JavaScript.",
     stack: web,
     challenge: "The displayed time needs to stay current while the page is open.",
@@ -182,6 +287,11 @@ const entries: Entry[] = [
   },
   {
     slug: "coin-toss", title: "Coin Toss", repo: "Toss",
+    flashcard: {
+      question: "How does a virtual coin show its result?",
+      headline: "Match the face to the outcome.",
+      answer: "JavaScript selects heads or tails and the interface displays the corresponding face.",
+    },
     description: "A simple browser game that simulates a coin toss.",
     stack: web,
     challenge: "The outcome of each toss needs to be immediately clear.",
@@ -190,6 +300,11 @@ const entries: Entry[] = [
   },
   {
     slug: "stone-paper-scissors", title: "Stone Paper Scissors", repo: "Stone-Paper-Scissor",
+    flashcard: {
+      question: "How does the game decide who wins?",
+      headline: "Compare the two moves.",
+      answer: "The game applies the rules for each pair of choices and reports a win, loss or draw.",
+    },
     description: "A browser game based on the classic three-choice hand game.",
     stack: web,
     challenge: "Each round needs to resolve the two choices consistently.",
