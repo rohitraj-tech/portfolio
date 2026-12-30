@@ -30,11 +30,11 @@ test.beforeEach(async ({ page }) => {
   await expect(nav.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", profiles[1]);
 });
 
-test("project reveal responds to hover, keyboard and touch", async ({ page, browser }) => {
+test("project flip responds to click, keyboard and touch", async ({ page, browser }) => {
   const card = page.getByRole("button", { name: /ResumeLens AI details/ });
-  await card.hover();
+  await card.click();
   await expect(card).toHaveAttribute("aria-expanded", "true");
-  await page.mouse.move(0, 0);
+  await card.click();
   await expect(card).toHaveAttribute("aria-expanded", "false");
   await card.focus();
   await page.keyboard.press("Enter");
@@ -56,6 +56,7 @@ test("project navigation and repository links", async ({ page }) => {
   await expect(page).toHaveURL(/#projects$/);
   for (const [slug, repo] of [["resumelens-ai", "ResumeLens-ai"], ["sketchboard", "SketchBoard"]]) {
     const card = page.locator(`#projects a[href="/projects/${slug}"]`);
+    await page.locator(`#projects button[aria-controls="${slug}"]`).click();
     await card.focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(`/projects/${slug}`);
