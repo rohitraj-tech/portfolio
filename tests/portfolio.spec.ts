@@ -30,6 +30,27 @@ test.beforeEach(async ({ page }) => {
   await expect(nav.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", profiles[1]);
 });
 
+test("project reveal responds to hover, keyboard and touch", async ({ page, browser }) => {
+  const card = page.getByRole("button", { name: /ResumeLens AI details/ });
+  await card.hover();
+  await expect(card).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.move(0, 0);
+  await expect(card).toHaveAttribute("aria-expanded", "false");
+  await card.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveAttribute("aria-expanded", "false");
+  const mobile = await browser.newPage({ hasTouch: true, viewport: { width: 360, height: 800 }, reducedMotion: "reduce" });
+  try {
+    await mobile.goto(new URL("/#projects", page.url()).href);
+    await mobile.getByRole("button", { name: /SketchBoard details/ }).tap();
+    await mobile.locator("#projects a[href='/projects/sketchboard']").tap();
+    await expect(mobile).toHaveURL(/projects\/sketchboard$/);
+  } finally {
+    await mobile.close();
+  }
+});
+
 test("project navigation and repository links", async ({ page }) => {
   await page.getByRole("link", { name: "View Projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
@@ -74,7 +95,7 @@ test("mobile menu, keyboard focus and reduced motion", async ({ page }) => {
   const menu = page.getByRole("button", { name: "Menu" });
   await menu.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "Close" })).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: "Close", exact: true })).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Tab");
   const projects = page.getByRole("link", { name: "Projects", exact: true });
   await expect(projects).toBeFocused();
