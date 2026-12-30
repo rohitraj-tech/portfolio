@@ -5,7 +5,7 @@ export const siteConfig = {
   language: "en",
   contact: {
     linkedin,
-    instagram: null as string | null,
+    instagram: "https://www.instagram.com/ig_alphasp/",
     email: "rajrohit77027@gmail.com",
   },
   navigation: [

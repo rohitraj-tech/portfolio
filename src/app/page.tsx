@@ -5,6 +5,7 @@ import { pageMetadata, siteOrigin } from "@/config/seo";
 import { homeContent } from "@/content/home";
 import { MotionSection } from "@/components/motion/motion-section";
 import { ButtonLink } from "@/components/ui/button";
+import { ContactIcon } from "@/components/ui/contact-icon";
 
 export const metadata = pageMetadata(
   "/",
@@ -46,10 +47,10 @@ export default function HomePage() {
           </div>
           <div id="contact" data-reveal-group className="space-y-5 md:justify-self-end">
             <h2 data-reveal className="text-3xl font-bold tracking-tight">Contact</h2>
-            <div data-reveal className="flex flex-wrap gap-3">
-              <ButtonLink secondary href={linkedin}>LinkedIn ↗</ButtonLink>
-              {instagram && <ButtonLink secondary href={instagram}>Instagram ↗</ButtonLink>}
-              <ButtonLink secondary href={`mailto:${email}`} className="max-w-full break-all">{email}</ButtonLink>
+            <div data-reveal className="flex max-w-full flex-col items-start gap-3">
+              <ButtonLink secondary href={linkedin}><ContactIcon name="linkedin" /> LinkedIn ↗</ButtonLink>
+              <ButtonLink secondary href={instagram}><ContactIcon name="instagram" /> Instagram ↗</ButtonLink>
+              <ButtonLink secondary href={`mailto:${email}`} className="max-w-full break-all"><ContactIcon name="email" /> {email}</ButtonLink>
             </div>
           </div>
         </div>
