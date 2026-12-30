@@ -16,7 +16,7 @@ Use Node.js 24 LTS and npm. Run `npm ci`, then `npm run dev` and open http://loc
 
 GitHub Actions runs these checks for pushes and pull requests with a reserved test origin. The workflow uses a read-only token and installs Playwright Chromium. See [quality report](docs/quality-report.md) and [performance measurements](docs/performance.md).
 
-The browser suite checks the About Me and Contact sections, and confirms that the former resume URL returns HTTP 404.
+The browser suite checks section links, project navigation, gallery zoom and keyboard focus, email copying and its permission fallback, responsive layouts, metadata, security headers and the private resume URL (HTTP 404). See the [feature review](docs/feature-audit.md) for the design decisions and evidence sources.
 
 ## Structure
 

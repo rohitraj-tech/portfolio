@@ -1,5 +1,7 @@
 export const homeContent = {
   role: "Software Developer",
+  intro: "I build full-stack web apps with React and Node.js, from offline drawing tools to resume analysis.",
+  education: "Computer Science and Engineering · MS Engineering College, Bengaluru",
   projects: "View Projects",
   resume: "Resume Coming Soon",
   about: [

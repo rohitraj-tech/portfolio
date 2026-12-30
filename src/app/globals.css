@@ -21,6 +21,17 @@
   --nav-height: 5rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section-space: clamp(4rem, 10vw, 9rem);
+  scroll-padding-top: calc(var(--nav-height) + 8px);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 47.99rem), (max-height: 32rem) {
+  :root {
+    --nav-height: 4rem;
+  }
 }
 
 body {
@@ -69,6 +80,13 @@ section {
 .hero-orbit::after {
   transform: rotate(-36deg) scaleX(.78);
   border-color: #ffb65488;
+}
+
+@media (max-width: 40rem) {
+  .hero-orbit {
+    right: -36%;
+    opacity: .6;
+  }
 }
 
 :focus-visible {

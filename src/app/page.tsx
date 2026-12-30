@@ -1,5 +1,7 @@
 import { Hero } from "@/components/hero";
 import { SelectedProjects } from "@/components/selected-projects";
+import { Skills } from "@/components/skills";
+import { CopyEmail } from "@/components/copy-email";
 import { siteConfig } from "@/config/site";
 import { pageMetadata, siteOrigin } from "@/config/seo";
 import { homeContent } from "@/content/home";
@@ -19,7 +21,7 @@ const person = {
   name: siteConfig.title,
   jobTitle: homeContent.role,
   url: siteOrigin ? `${siteOrigin}/` : undefined,
-  sameAs: siteConfig.navigation.map(({ href }) => href),
+  sameAs: [...siteConfig.navigation.map(({ href }) => href), siteConfig.contact.instagram],
 };
 
 export default function HomePage() {
@@ -33,7 +35,8 @@ export default function HomePage() {
       />
       <Hero />
       <SelectedProjects />
-      <MotionSection id="about" aria-labelledby="about-heading" className="border-t border-line">
+      <Skills />
+      <MotionSection id="about" tabIndex={-1} aria-labelledby="about-heading" className="border-t border-line">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr]">
           <div data-reveal-group className="space-y-5">
             <h2 id="about-heading" data-reveal className="text-4xl font-extrabold tracking-tight sm:text-6xl">
@@ -44,13 +47,18 @@ export default function HomePage() {
                 {paragraph}
               </p>
             ))}
+            <div data-reveal className="border-l-2 border-amber pl-4">
+              <h3 className="font-bold">Education</h3>
+              <p className="mt-1 text-muted">{homeContent.education}</p>
+            </div>
           </div>
-          <div id="contact" data-reveal-group className="space-y-5 md:justify-self-end">
+          <div id="contact" tabIndex={-1} data-reveal-group className="min-w-0 space-y-5 md:justify-self-end">
             <h2 data-reveal className="text-3xl font-bold tracking-tight">Contact</h2>
             <div data-reveal className="flex max-w-full flex-col items-start gap-3">
               <ButtonLink secondary href={linkedin}><ContactIcon name="linkedin" /> LinkedIn ↗</ButtonLink>
               <ButtonLink secondary href={instagram}><ContactIcon name="instagram" /> Instagram ↗</ButtonLink>
               <ButtonLink secondary href={`mailto:${email}`} className="max-w-full break-all"><ContactIcon name="email" /> {email}</ButtonLink>
+              <CopyEmail />
             </div>
           </div>
         </div>

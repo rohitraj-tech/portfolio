@@ -66,5 +66,5 @@ function driveScroll(lenis: Lenis, { gsap, ScrollTrigger }: MotionEngine) {
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const root = useMotion<HTMLElement>(null, connectScroll);
-  return <main ref={root}>{children}</main>;
+  return <main id="main" tabIndex={-1} ref={root}>{children}</main>;
 }

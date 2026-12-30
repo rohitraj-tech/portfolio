@@ -20,7 +20,10 @@ export function Navigation() {
   }, [open]);
 
   return (
-    <header className="relative z-10 border-b border-line bg-graphite">
+    <header className="sticky top-0 z-10 border-b border-line bg-graphite">
+      <a href="#main" className="absolute left-4 top-4 z-10 -translate-y-24 rounded-control bg-amber px-5 py-3 font-bold text-graphite focus:translate-y-0">
+        Skip to content
+      </a>
       <Container>
         <nav
           ref={nav}
@@ -55,12 +58,19 @@ export function Navigation() {
           </button>
           <ul
             id="navigation-links"
-            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-line bg-graphite px-(--gutter) py-3 shadow-panel md:static md:flex md:flex-row md:gap-8 md:border-0 md:p-0 md:shadow-none`}
+            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] flex-col overflow-y-auto border-b border-line bg-graphite px-(--gutter) py-3 shadow-panel md:static md:flex md:max-h-none md:flex-row md:items-center md:gap-5 md:overflow-visible md:border-0 md:p-0 md:shadow-none lg:gap-8`}
           >
+            {siteConfig.sections.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-sm font-bold transition-colors hover:text-amber">
+                  {label}
+                </Link>
+              </li>
+            ))}
             {siteConfig.navigation.map(({ href, label }) => (
               <li key={href}>
-                <a href={href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-sm font-semibold text-muted transition-colors hover:text-amber">
-                  {label}
+                <a href={href} onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-1 text-sm font-semibold text-muted transition-colors hover:text-amber">
+                  {label} <span aria-hidden="true" className="text-amber">↗</span>
                 </a>
               </li>
             ))}

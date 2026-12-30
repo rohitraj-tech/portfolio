@@ -25,15 +25,16 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Rohit Raj." })).toBeVisible();
   await expect(page.getByRole("link", { name: "View Projects" })).toBeVisible();
-  await expect(page.locator("nav a").nth(1)).toHaveAttribute("href", profiles[0]);
-  await expect(page.locator("nav a").nth(2)).toHaveAttribute("href", profiles[1]);
+  const nav = page.getByRole("navigation");
+  await expect(nav.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", profiles[0]);
+  await expect(nav.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", profiles[1]);
 });
 
 test("project navigation and repository links", async ({ page }) => {
   await page.getByRole("link", { name: "View Projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
   for (const [slug, repo] of [["resumelens-ai", "ResumeLens-ai"], ["sketchboard", "SketchBoard"]]) {
-    const card = page.locator(`a[href="/projects/${slug}"]`);
+    const card = page.locator(`#projects a[href="/projects/${slug}"]`);
     await card.focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(`/projects/${slug}`);
@@ -75,15 +76,88 @@ test("mobile menu, keyboard focus and reduced motion", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Close" })).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Tab");
-  const github = page.getByRole("link", { name: "GitHub" });
-  await expect(github).toBeFocused();
-  await expect(github).toHaveCSS("outline-style", "solid");
+  const projects = page.getByRole("link", { name: "Projects", exact: true });
+  await expect(projects).toBeFocused();
+  await expect(projects).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
-  await expect(github).toBeHidden();
+  await expect(projects).toBeHidden();
   await menu.click();
-  await page.locator("main").click({ position: { x: 10, y: 350 } });
+  await page.mouse.click(10, 600);
   await expect(menu).toHaveAttribute("aria-expanded", "false");
+});
+
+test("skip link, section navigation and project shortcuts", async ({ page }) => {
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+  for (const label of ["About", "Projects", "Contact", "Skills"]) {
+    await page.getByRole("navigation").getByRole("link", { name: label }).click();
+    const id = label.toLowerCase();
+    await expect(page).toHaveURL(`/#${id}`);
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
+  await page.locator("#skills").getByRole("link", { name: "SketchBoard" }).first().click();
+  await expect(page).toHaveURL("/projects/sketchboard");
+  await page.setViewportSize({ width: 360, height: 720 });
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("navigation").getByRole("link", { name: "Contact" }).click();
+  await expect(page).toHaveURL("/#contact");
+  await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("button", { name: "Copy email" })).toBeInViewport();
+  await page.getByRole("link", { name: "Back to top" }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await page.getByRole("link", { name: "Contact me" }).click();
+  await expect(page.locator("#contact")).toBeInViewport();
+});
+
+test("email copy writes the public address and handles denied access", async ({ page }) => {
+  // Stub the OS clipboard so running this test preserves the user's clipboard.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (value: string) => { document.body.dataset.copied = value; } },
+      configurable: true,
+    });
+  });
+  const button = page.getByRole("button", { name: "Copy email" });
+  await button.click();
+  await expect(page.locator("body")).toHaveAttribute("data-copied", "rajrohit77027@gmail.com");
+  await expect(page.getByRole("status")).toHaveText("Email copied");
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw new DOMException("Denied", "NotAllowedError"); };
+  });
+  await button.click();
+  await expect(page.getByRole("status")).toHaveText(/manually/);
+});
+
+test("galleries, keyboard zoom, test reports and next project", async ({ page }) => {
+  await page.goto(paths[1]);
+  for (const [label, report] of [["Match analysis", "LOAD_TEST_RESULTS.md"], ["Light canvas", "TESTING.md"]]) {
+    await expect(page.getByRole("link", { name: /Read the test report/ })).toHaveAttribute("href", new RegExp(report));
+    const shot = page.getByRole("button", { name: label });
+    await shot.click();
+    await expect(shot).toHaveAttribute("aria-pressed", "true");
+    const expand = page.getByRole("button", { name: "Expand screenshot" });
+    await expand.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: label });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("img")).toHaveAttribute("alt", /Mock analysis|light mode/);
+    await expect.poll(() => dialog.locator("img").evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    await dialog.getByRole("button", { name: "Actual size" }).click();
+    await expect(dialog.getByRole("button", { name: "Fit image" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(expand).toBeFocused();
+    await expect(dialog).toBeHidden();
+    for (const width of [360, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 820 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.getByRole("link", { name: /Next project/ }).click();
+  }
+  await expect(page).toHaveURL(paths[1]);
 });
 
 test("metadata, landmarks and accessible images", async ({ page }) => {
@@ -107,14 +181,14 @@ test("metadata, landmarks and accessible images", async ({ page }) => {
       await expect(canonical).toHaveCount(0);
       await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
     }
-    for (const image of await page.locator("main img").all()) {
+    for (const image of await page.locator("main img:visible").all()) {
       await expect(image).toHaveAttribute("alt", /\S/);
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     }
     if (path === "/") {
       const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? "");
-      expect(person).toMatchObject({ "@type": "Person", name: "Rohit Raj", jobTitle: "Software Developer", sameAs: profiles });
+      expect(person).toMatchObject({ "@type": "Person", name: "Rohit Raj", jobTitle: "Software Developer", sameAs: [...profiles, "https://www.instagram.com/ig_alphasp/"] });
       expect(person.url).toBe(origin && origin + "/");
     }
   }

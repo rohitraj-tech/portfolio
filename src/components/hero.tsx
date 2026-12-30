@@ -55,10 +55,13 @@ export function Hero() {
   const scene = useMotion(revealHero, heroDepth);
 
   return (
-    <Section id="overview" className="hero relative isolate grid overflow-hidden">
+    <Section id="overview" tabIndex={-1} className="hero relative isolate grid overflow-hidden">
       <div ref={scene} className="flex h-full flex-col justify-between">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="hero-orbit" />
+          <div className="hero-orbit">
+            <span className="absolute top-[20%] left-[10%] hidden size-2.5 -translate-1/2 rounded-full bg-amber shadow-[0_0_20px_#ffb654] lg:block" />
+            <span className="absolute top-[80%] left-[90%] hidden size-2 -translate-1/2 rounded-full bg-highlight lg:block" />
+          </div>
         </div>
         <div className="my-auto py-8">
           <div className="overflow-hidden">
@@ -74,9 +77,11 @@ export function Hero() {
               </span>
             </PageTitle>
           </div>
-          <div className="mt-6 flex flex-wrap gap-4">
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{homeContent.intro}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <ButtonLink href="#projects">{homeContent.projects}</ButtonLink>
-            <span className="inline-flex min-h-11 items-center rounded-control border border-line px-5 text-sm font-bold text-muted">
+            <ButtonLink secondary href="#contact">Contact me</ButtonLink>
+            <span className="text-sm font-semibold text-muted sm:pl-2">
               {homeContent.resume}
             </span>
           </div>

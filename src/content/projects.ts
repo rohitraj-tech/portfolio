@@ -1,6 +1,10 @@
 import type { StaticImageData } from "next/image";
 import resumeLens from "./resumelens.webp";
 import sketchBoard from "./sketchboard.webp";
+import analysis from "./resumelens-analysis.png";
+import editor from "./sketchboard-light.png";
+
+type Screenshot = { image: StaticImageData; alt: string; label: string };
 
 export interface Project {
   slug: string;
@@ -10,7 +14,9 @@ export interface Project {
   features: string[];
   challenge: string;
   approach: string;
-  screenshot: { image: StaticImageData; alt: string } | null;
+  screenshots: [Screenshot, ...Screenshot[]];
+  evidence: { title: string; summary: string; report: string };
+  skills: { area: string; example: string; tools: string[] }[];
   github: string;
   // Null marks a missing asset or an unverified demo URL.
   demo: string | null;
@@ -29,10 +35,35 @@ export const projects: Project[] = [
     ],
     challenge: "A match score alone leaves applicants guessing which parts of their resume support a requirement.",
     approach: "The analysis links findings to quotations and saved text offsets. Applicants can inspect the source before accepting a suggestion. For background analysis, BullMQ workers handle retries and cancellation. The default provider uses deterministic mock results, and the screenshot shows synthetic data.",
-    screenshot: {
-      image: resumeLens,
-      alt: "ResumeLens AI workspace with synthetic resume analyses, skill coverage and suggested improvements.",
+    skills: [
+      {
+        area: "Backend & queues",
+        example: "Process resume comparisons in the background and let users cancel pending jobs.",
+        tools: ["Node.js", "Express", "MongoDB", "BullMQ", "Redis"],
+      },
+      {
+        area: "Testing & delivery",
+        example: "Check browser workflows and trace queued requests through to saved results under load.",
+        tools: ["Playwright", "Vitest", "Supertest", "k6", "GitHub Actions"],
+      },
+    ],
+    evidence: {
+      title: "Did every queued analysis finish?",
+      summary: "In a local k6 run with a mock provider, all 2,938 accepted jobs produced saved analyses. The parser also returned 1,385 busy responses during uploads. Production capacity remains unverified.",
+      report: "https://github.com/rohitraj-tech/ResumeLens-ai/blob/main/docs/LOAD_TEST_RESULTS.md",
     },
+    screenshots: [
+      {
+        image: resumeLens,
+        label: "Workspace",
+        alt: "ResumeLens AI workspace with synthetic resume analyses, skill coverage and suggested improvements.",
+      },
+      {
+        image: analysis,
+        label: "Match analysis",
+        alt: "Mock analysis of a synthetic resume showing skill coverage, a missing Python requirement and the score breakdown.",
+      },
+    ],
     github: "https://github.com/rohitraj-tech/ResumeLens-ai",
     demo: null,
   },
@@ -48,10 +79,35 @@ export const projects: Project[] = [
     ],
     challenge: "A dropped connection can interrupt shared editing. Two people may also change the same shape while one is offline.",
     approach: "IndexedDB saves local work and queues pending edits. When a shared board reconnects, the server orders operations and checks element versions. Conflicting edits stay available for review so collaborators can decide which version to keep.",
-    screenshot: {
-      image: sketchBoard,
-      alt: "SketchBoard dark editor with a square connected to a circle on a dotted canvas.",
+    skills: [
+      {
+        area: "Frontend & graphics",
+        example: "Build a drawing surface with shape selection, connectors and grid snapping.",
+        tools: ["React", "TypeScript", "Tailwind CSS", "Canvas 2D"],
+      },
+      {
+        area: "Offline & real-time sync",
+        example: "Save edits on the device, replay changes on reconnect and flag conflicting versions.",
+        tools: ["IndexedDB", "Socket.IO", "MongoDB"],
+      },
+    ],
+    evidence: {
+      title: "Did everyone see the same edits?",
+      summary: "In two local bursts, each of 110 Socket.IO clients received all 110 committed operation IDs. The 95th percentile for edit acknowledgements was 2.76 seconds in one run and 6.31 in the other. Both runs used one machine and simulated clients.",
+      report: "https://github.com/rohitraj-tech/SketchBoard/blob/master/docs/TESTING.md#collaboration-load-test",
     },
+    screenshots: [
+      {
+        image: sketchBoard,
+        label: "Dark canvas",
+        alt: "SketchBoard dark editor with a square connected to a circle on a dotted canvas.",
+      },
+      {
+        image: editor,
+        label: "Light canvas",
+        alt: "SketchBoard in light mode with canvas properties, grid and alignment controls beside two connected shapes.",
+      },
+    ],
     github: "https://github.com/rohitraj-tech/SketchBoard",
     demo: null,
   },

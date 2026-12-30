@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProjectGallery } from "@/components/project-gallery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
     <MotionSection className="py-12!">
       <Link href="/#projects" className="inline-flex min-h-11 items-center text-sm font-bold text-amber hover:underline">
@@ -43,16 +44,7 @@ export default async function ProjectPage({ params }: Props) {
         <ButtonLink href={project.github}>GitHub ↗</ButtonLink>
         {project.demo && <ButtonLink secondary href={project.demo}>Live demo ↗</ButtonLink>}
       </div>
-      {project.screenshot && (
-        <div data-image-frame className="overflow-hidden rounded-panel border border-line">
-          <Image
-            src={project.screenshot.image}
-            alt={project.screenshot.alt}
-            sizes="(min-width: 1152px) 1056px, 92vw"
-            className="w-full"
-          />
-        </div>
-      )}
+      <ProjectGallery key={project.slug} screenshots={project.screenshots} />
       <div data-reveal-group className="mt-10 grid gap-8 md:grid-cols-[1.4fr_1fr]">
         <div data-reveal className="space-y-4 leading-relaxed text-muted">
           <h2 className="text-2xl font-bold text-ink">The challenge</h2>
@@ -66,6 +58,23 @@ export default async function ProjectPage({ params }: Props) {
             {project.features.map((feature) => <li key={feature}>{feature}</li>)}
           </ul>
         </Card>
+      </div>
+      <div data-reveal-group className="my-12 border-y border-line py-9">
+        <p data-reveal className="mb-3 text-sm font-bold tracking-widest text-amber uppercase">Local testing</p>
+        <h2 data-reveal className="text-2xl font-bold">{project.evidence.title}</h2>
+        <p data-reveal className="mt-4 max-w-3xl leading-relaxed text-muted">{project.evidence.summary}</p>
+        <a href={project.evidence.report} className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-amber hover:underline">
+          Read the test report ↗
+        </a>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-5">
+        {next !== project && (
+          <Link href={`/projects/${next.slug}`} className="group flex flex-col gap-1">
+            <span className="text-sm text-muted">Next project</span>
+            <span className="text-3xl font-bold group-hover:text-amber">{next.title} →</span>
+          </Link>
+        )}
+        <ButtonLink secondary href="/#contact">Contact me</ButtonLink>
       </div>
     </MotionSection>
   );
